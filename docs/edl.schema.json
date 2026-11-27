@@ -1,0 +1,663 @@
+{
+  "$defs": {
+    "AudioPlan": {
+      "properties": {
+        "loudnorm_lufs": {
+          "default": -14.0,
+          "maximum": -9,
+          "minimum": -24,
+          "title": "Loudnorm Lufs",
+          "type": "number"
+        },
+        "true_peak_db": {
+          "default": -1.5,
+          "maximum": 0,
+          "title": "True Peak Db",
+          "type": "number"
+        },
+        "denoise": {
+          "default": false,
+          "title": "Denoise",
+          "type": "boolean"
+        },
+        "music": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MusicPlan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "AudioPlan",
+      "type": "object"
+    },
+    "Camera": {
+      "properties": {
+        "mode": {
+          "default": "static_center",
+          "enum": [
+            "static_center",
+            "face_track"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "keyframes": {
+          "items": {
+            "$ref": "#/$defs/CameraKeyframe"
+          },
+          "title": "Keyframes",
+          "type": "array"
+        }
+      },
+      "title": "Camera",
+      "type": "object"
+    },
+    "CameraKeyframe": {
+      "properties": {
+        "t": {
+          "minimum": 0,
+          "title": "T",
+          "type": "number"
+        },
+        "cx": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Cx",
+          "type": "number"
+        },
+        "cy": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Cy",
+          "type": "number"
+        },
+        "zoom": {
+          "default": 1.0,
+          "maximum": 2.5,
+          "minimum": 1.0,
+          "title": "Zoom",
+          "type": "number"
+        }
+      },
+      "required": [
+        "t",
+        "cx",
+        "cy"
+      ],
+      "title": "CameraKeyframe",
+      "type": "object"
+    },
+    "CaptionStyle": {
+      "properties": {
+        "font": {
+          "default": "Montserrat ExtraBold",
+          "title": "Font",
+          "type": "string"
+        },
+        "size_px": {
+          "default": 84,
+          "maximum": 200,
+          "minimum": 24,
+          "title": "Size Px",
+          "type": "integer"
+        },
+        "base_color": {
+          "default": "#FFFFFF",
+          "title": "Base Color",
+          "type": "string"
+        },
+        "active_color": {
+          "default": "#FFE600",
+          "title": "Active Color",
+          "type": "string"
+        },
+        "outline_color": {
+          "default": "#000000",
+          "title": "Outline Color",
+          "type": "string"
+        },
+        "outline_px": {
+          "default": 6,
+          "maximum": 20,
+          "minimum": 0,
+          "title": "Outline Px",
+          "type": "integer"
+        },
+        "position_y": {
+          "default": 0.62,
+          "description": "vertical centre of the caption block, fraction of output height",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Position Y",
+          "type": "number"
+        },
+        "words_per_group": {
+          "default": 3,
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Words Per Group",
+          "type": "integer"
+        },
+        "max_lines": {
+          "default": 2,
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Max Lines",
+          "type": "integer"
+        }
+      },
+      "title": "CaptionStyle",
+      "type": "object"
+    },
+    "CaptionWord": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "out_start": {
+          "minimum": 0,
+          "title": "Out Start",
+          "type": "number"
+        },
+        "out_end": {
+          "exclusiveMinimum": 0,
+          "title": "Out End",
+          "type": "number"
+        },
+        "emphasis": {
+          "default": false,
+          "title": "Emphasis",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text",
+        "out_start",
+        "out_end"
+      ],
+      "title": "CaptionWord",
+      "type": "object"
+    },
+    "ClipMeta": {
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "score": {
+          "default": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "source": {
+          "default": "local",
+          "enum": [
+            "gemini",
+            "local"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "first_sentence": {
+          "title": "First Sentence",
+          "type": "integer"
+        },
+        "last_sentence": {
+          "title": "Last Sentence",
+          "type": "integer"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "first_sentence",
+        "last_sentence"
+      ],
+      "title": "ClipMeta",
+      "type": "object"
+    },
+    "Layout": {
+      "properties": {
+        "type": {
+          "default": "single",
+          "enum": [
+            "single",
+            "split_vertical"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "safe_zone": {
+          "$ref": "#/$defs/SafeZone"
+        },
+        "facecam_region": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Region"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gameplay_region": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Region"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "facecam_height": {
+          "default": 0.35,
+          "description": "top share of output height",
+          "exclusiveMaximum": 0.6,
+          "exclusiveMinimum": 0.1,
+          "title": "Facecam Height",
+          "type": "number"
+        }
+      },
+      "title": "Layout",
+      "type": "object"
+    },
+    "MusicPlan": {
+      "properties": {
+        "object_key": {
+          "title": "Object Key",
+          "type": "string"
+        },
+        "volume_db": {
+          "default": -22.0,
+          "maximum": 0,
+          "title": "Volume Db",
+          "type": "number"
+        },
+        "duck_db": {
+          "default": -12.0,
+          "maximum": 0,
+          "title": "Duck Db",
+          "type": "number"
+        }
+      },
+      "required": [
+        "object_key"
+      ],
+      "title": "MusicPlan",
+      "type": "object"
+    },
+    "OutputConfig": {
+      "properties": {
+        "width": {
+          "default": 1080,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "default": 1920,
+          "title": "Height",
+          "type": "integer"
+        },
+        "codec": {
+          "default": "libx264",
+          "title": "Codec",
+          "type": "string"
+        },
+        "preset": {
+          "default": "fast",
+          "title": "Preset",
+          "type": "string"
+        },
+        "crf": {
+          "default": 20,
+          "maximum": 51,
+          "minimum": 0,
+          "title": "Crf",
+          "type": "integer"
+        },
+        "audio_codec": {
+          "default": "aac",
+          "title": "Audio Codec",
+          "type": "string"
+        },
+        "audio_bitrate_k": {
+          "default": 160,
+          "title": "Audio Bitrate K",
+          "type": "integer"
+        }
+      },
+      "title": "OutputConfig",
+      "type": "object"
+    },
+    "Region": {
+      "description": "Normalised (0..1) rectangle in source frame coordinates.",
+      "properties": {
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "w": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "W",
+          "type": "number"
+        },
+        "h": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "H",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "title": "Region",
+      "type": "object"
+    },
+    "RemovedSilence": {
+      "properties": {
+        "src_start": {
+          "title": "Src Start",
+          "type": "number"
+        },
+        "src_end": {
+          "title": "Src End",
+          "type": "number"
+        },
+        "kept": {
+          "description": "seconds of the original pause that were preserved around the cut",
+          "minimum": 0,
+          "title": "Kept",
+          "type": "number"
+        }
+      },
+      "required": [
+        "src_start",
+        "src_end",
+        "kept"
+      ],
+      "title": "RemovedSilence",
+      "type": "object"
+    },
+    "SafeZone": {
+      "description": "Fractions of output height reserved for platform UI (TikTok/Reels/Shorts).",
+      "properties": {
+        "top": {
+          "default": 0.12,
+          "exclusiveMaximum": 0.5,
+          "minimum": 0,
+          "title": "Top",
+          "type": "number"
+        },
+        "bottom": {
+          "default": 0.22,
+          "exclusiveMaximum": 0.5,
+          "minimum": 0,
+          "title": "Bottom",
+          "type": "number"
+        }
+      },
+      "title": "SafeZone",
+      "type": "object"
+    },
+    "Segment": {
+      "properties": {
+        "src_in": {
+          "minimum": 0,
+          "title": "Src In",
+          "type": "number"
+        },
+        "src_out": {
+          "exclusiveMinimum": 0,
+          "title": "Src Out",
+          "type": "number"
+        },
+        "out_in": {
+          "minimum": 0,
+          "title": "Out In",
+          "type": "number"
+        },
+        "out_out": {
+          "exclusiveMinimum": 0,
+          "title": "Out Out",
+          "type": "number"
+        }
+      },
+      "required": [
+        "src_in",
+        "src_out",
+        "out_in",
+        "out_out"
+      ],
+      "title": "Segment",
+      "type": "object"
+    },
+    "SourceInfo": {
+      "properties": {
+        "duration": {
+          "exclusiveMinimum": 0,
+          "title": "Duration",
+          "type": "number"
+        },
+        "fps": {
+          "default": 30.0,
+          "exclusiveMinimum": 0,
+          "title": "Fps",
+          "type": "number"
+        },
+        "width": {
+          "default": 1920,
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "default": 1080,
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "duration"
+      ],
+      "title": "SourceInfo",
+      "type": "object"
+    },
+    "Transition": {
+      "properties": {
+        "type": {
+          "default": "cut",
+          "enum": [
+            "cut",
+            "fade",
+            "dip_to_black"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "out_time": {
+          "minimum": 0,
+          "title": "Out Time",
+          "type": "number"
+        },
+        "duration": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0,
+          "title": "Duration",
+          "type": "number"
+        }
+      },
+      "required": [
+        "out_time"
+      ],
+      "title": "Transition",
+      "type": "object"
+    },
+    "Watermark": {
+      "properties": {
+        "anchor": {
+          "default": "top_right",
+          "enum": [
+            "top_left",
+            "top_right",
+            "bottom_left",
+            "bottom_right",
+            "center"
+          ],
+          "title": "Anchor",
+          "type": "string"
+        },
+        "margin": {
+          "default": 0.04,
+          "maximum": 0.2,
+          "minimum": 0,
+          "title": "Margin",
+          "type": "number"
+        },
+        "opacity": {
+          "default": 0.85,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "scale": {
+          "default": 0.18,
+          "description": "watermark width as fraction of output width",
+          "exclusiveMinimum": 0,
+          "maximum": 0.5,
+          "title": "Scale",
+          "type": "number"
+        }
+      },
+      "title": "Watermark",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "version": {
+      "default": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "preset_type": {
+      "enum": [
+        "talking_head",
+        "gaming",
+        "vlog"
+      ],
+      "title": "Preset Type",
+      "type": "string"
+    },
+    "clip": {
+      "$ref": "#/$defs/ClipMeta"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceInfo"
+    },
+    "segments": {
+      "items": {
+        "$ref": "#/$defs/Segment"
+      },
+      "title": "Segments",
+      "type": "array"
+    },
+    "removed_silences": {
+      "items": {
+        "$ref": "#/$defs/RemovedSilence"
+      },
+      "title": "Removed Silences",
+      "type": "array"
+    },
+    "captions": {
+      "items": {
+        "$ref": "#/$defs/CaptionWord"
+      },
+      "title": "Captions",
+      "type": "array"
+    },
+    "caption_style": {
+      "$ref": "#/$defs/CaptionStyle"
+    },
+    "camera": {
+      "$ref": "#/$defs/Camera"
+    },
+    "layout": {
+      "$ref": "#/$defs/Layout"
+    },
+    "scene_cuts": {
+      "description": "output-time scene boundaries inside the clip",
+      "items": {
+        "type": "number"
+      },
+      "title": "Scene Cuts",
+      "type": "array"
+    },
+    "transitions": {
+      "items": {
+        "$ref": "#/$defs/Transition"
+      },
+      "title": "Transitions",
+      "type": "array"
+    },
+    "audio": {
+      "$ref": "#/$defs/AudioPlan"
+    },
+    "watermark": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Watermark"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "output": {
+      "$ref": "#/$defs/OutputConfig"
+    }
+  },
+  "required": [
+    "preset_type",
+    "clip",
+    "source",
+    "segments"
+  ],
+  "title": "EDL",
+  "type": "object"
+}

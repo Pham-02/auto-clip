@@ -1,0 +1,361 @@
+{
+  "$defs": {
+    "AudioPlan": {
+      "properties": {
+        "loudnorm_lufs": {
+          "default": -14.0,
+          "maximum": -9,
+          "minimum": -24,
+          "title": "Loudnorm Lufs",
+          "type": "number"
+        },
+        "true_peak_db": {
+          "default": -1.5,
+          "maximum": 0,
+          "title": "True Peak Db",
+          "type": "number"
+        },
+        "denoise": {
+          "default": false,
+          "title": "Denoise",
+          "type": "boolean"
+        },
+        "music": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MusicPlan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "AudioPlan",
+      "type": "object"
+    },
+    "CaptionStyle": {
+      "properties": {
+        "font": {
+          "default": "Montserrat ExtraBold",
+          "title": "Font",
+          "type": "string"
+        },
+        "size_px": {
+          "default": 84,
+          "maximum": 200,
+          "minimum": 24,
+          "title": "Size Px",
+          "type": "integer"
+        },
+        "base_color": {
+          "default": "#FFFFFF",
+          "title": "Base Color",
+          "type": "string"
+        },
+        "active_color": {
+          "default": "#FFE600",
+          "title": "Active Color",
+          "type": "string"
+        },
+        "outline_color": {
+          "default": "#000000",
+          "title": "Outline Color",
+          "type": "string"
+        },
+        "outline_px": {
+          "default": 6,
+          "maximum": 20,
+          "minimum": 0,
+          "title": "Outline Px",
+          "type": "integer"
+        },
+        "position_y": {
+          "default": 0.62,
+          "description": "vertical centre of the caption block, fraction of output height",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Position Y",
+          "type": "number"
+        },
+        "words_per_group": {
+          "default": 3,
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Words Per Group",
+          "type": "integer"
+        },
+        "max_lines": {
+          "default": 2,
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Max Lines",
+          "type": "integer"
+        }
+      },
+      "title": "CaptionStyle",
+      "type": "object"
+    },
+    "MusicPlan": {
+      "properties": {
+        "object_key": {
+          "title": "Object Key",
+          "type": "string"
+        },
+        "volume_db": {
+          "default": -22.0,
+          "maximum": 0,
+          "title": "Volume Db",
+          "type": "number"
+        },
+        "duck_db": {
+          "default": -12.0,
+          "maximum": 0,
+          "title": "Duck Db",
+          "type": "number"
+        }
+      },
+      "required": [
+        "object_key"
+      ],
+      "title": "MusicPlan",
+      "type": "object"
+    },
+    "OutputConfig": {
+      "properties": {
+        "width": {
+          "default": 1080,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "default": 1920,
+          "title": "Height",
+          "type": "integer"
+        },
+        "codec": {
+          "default": "libx264",
+          "title": "Codec",
+          "type": "string"
+        },
+        "preset": {
+          "default": "fast",
+          "title": "Preset",
+          "type": "string"
+        },
+        "crf": {
+          "default": 20,
+          "maximum": 51,
+          "minimum": 0,
+          "title": "Crf",
+          "type": "integer"
+        },
+        "audio_codec": {
+          "default": "aac",
+          "title": "Audio Codec",
+          "type": "string"
+        },
+        "audio_bitrate_k": {
+          "default": 160,
+          "title": "Audio Bitrate K",
+          "type": "integer"
+        }
+      },
+      "title": "OutputConfig",
+      "type": "object"
+    },
+    "PacingCfg": {
+      "properties": {
+        "pause_threshold": {
+          "default": 0.7,
+          "title": "Pause Threshold",
+          "type": "number"
+        },
+        "keep_pause": {
+          "default": 0.3,
+          "title": "Keep Pause",
+          "type": "number"
+        },
+        "min_margin": {
+          "default": 0.1,
+          "title": "Min Margin",
+          "type": "number"
+        }
+      },
+      "title": "PacingCfg",
+      "type": "object"
+    },
+    "Region": {
+      "description": "Normalised (0..1) rectangle in source frame coordinates.",
+      "properties": {
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "w": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "W",
+          "type": "number"
+        },
+        "h": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "H",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "title": "Region",
+      "type": "object"
+    },
+    "Watermark": {
+      "properties": {
+        "anchor": {
+          "default": "top_right",
+          "enum": [
+            "top_left",
+            "top_right",
+            "bottom_left",
+            "bottom_right",
+            "center"
+          ],
+          "title": "Anchor",
+          "type": "string"
+        },
+        "margin": {
+          "default": 0.04,
+          "maximum": 0.2,
+          "minimum": 0,
+          "title": "Margin",
+          "type": "number"
+        },
+        "opacity": {
+          "default": 0.85,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "scale": {
+          "default": 0.18,
+          "description": "watermark width as fraction of output width",
+          "exclusiveMinimum": 0,
+          "maximum": 0.5,
+          "title": "Scale",
+          "type": "number"
+        }
+      },
+      "title": "Watermark",
+      "type": "object"
+    }
+  },
+  "description": "Stored in presets.configuration and snapshotted into jobs.preset_snapshot.",
+  "properties": {
+    "preset_type": {
+      "enum": [
+        "talking_head",
+        "gaming",
+        "vlog"
+      ],
+      "title": "Preset Type",
+      "type": "string"
+    },
+    "target_clip_count": {
+      "default": 3,
+      "maximum": 5,
+      "minimum": 1,
+      "title": "Target Clip Count",
+      "type": "integer"
+    },
+    "min_duration": {
+      "default": 30.0,
+      "title": "Min Duration",
+      "type": "number"
+    },
+    "max_duration": {
+      "default": 60.0,
+      "title": "Max Duration",
+      "type": "number"
+    },
+    "target_duration": {
+      "default": 45.0,
+      "title": "Target Duration",
+      "type": "number"
+    },
+    "pacing": {
+      "$ref": "#/$defs/PacingCfg"
+    },
+    "captions": {
+      "$ref": "#/$defs/CaptionStyle"
+    },
+    "audio": {
+      "$ref": "#/$defs/AudioPlan"
+    },
+    "watermark": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Watermark"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "zoom_enabled": {
+      "default": true,
+      "title": "Zoom Enabled",
+      "type": "boolean"
+    },
+    "facecam_region": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Region"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "gameplay_region": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Region"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "facecam_height": {
+      "default": 0.35,
+      "title": "Facecam Height",
+      "type": "number"
+    },
+    "output": {
+      "$ref": "#/$defs/OutputConfig"
+    }
+  },
+  "required": [
+    "preset_type"
+  ],
+  "title": "PresetConfig",
+  "type": "object"
+}
